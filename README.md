@@ -31,7 +31,13 @@ A cross-platform development setup script that standardizes tool and runtime man
   - Latest stable Python installed and managed via `uv python install`.
 - **Git & GitHub**:
   - `git`: Installed via system packages and configured with user details and recommended defaults (`init.defaultBranch main`, `color.ui auto`, `pull.rebase false`).
-  - `gh` (GitHub CLI): Prompts to run `gh auth login` to authenticate and automatically generate/upload SSH keys to GitHub.
+  - `gh` (GitHub CLI): Installed natively via system packages (`apt` official GitHub repo, `dnf`, or Homebrew) so it works in non-interactive shells and agents. Prompts to run `gh auth login` to authenticate and automatically generate/upload SSH keys to GitHub.
+- **Agent-Safe Search & Data CLI Tools** *(installed natively to system `PATH` rather than `mise`, so they work in non-interactive shells and sandboxed agents)*:
+  - `rg` (`ripgrep`): Fast recursive text search (`apt`/`dnf`/Homebrew).
+  - `fd`: Fast, user-friendly `find` alternative (`apt` with `/usr/local/bin/fd` symlink, `dnf`, or Homebrew).
+  - `ast-grep` (`ast-grep` / `sg`): Structural code search and rewrite tool (`/usr/local/bin` on Linux, Homebrew on macOS).
+  - `jq`: JSON processor (`apt`/`dnf`/Homebrew).
+  - `yq`: YAML/JSON/XML processor by `mikefarah/yq` (`/usr/local/bin/yq` on Linux, Homebrew on macOS).
 - **Modern CLI Utilities & AI**:
   - `eza`: Modern, active replacement for `exa` / `ls`.
   - `btop`: Modern terminal resource monitor.
@@ -74,14 +80,14 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
 ### What It Sets Up
-- **System Packages via `winget`**:
+- **System Packages & Agent-Safe CLI Tools via `winget`** *(available on standard Windows `PATH` in non-interactive shells and agents without requiring PowerShell profile activation)*:
   - `Git.Git`: Git for Windows.
   - `jdx.mise`: `mise` tool and runtime manager, configured in your PowerShell `$PROFILE` (`(&mise activate pwsh) | Out-String | Invoke-Expression`).
   - `aristocratos.btop4win`: Native Windows port of `btop++` (`btop`).
+  - `BurntSushi.ripgrep.MSVC` (`rg`), `sharkdp.fd` (`fd`), `ast-grep.ast-grep` (`ast-grep`), `jqlang.jq` (`jq`), `MikeFarah.yq` (`yq`), and `GitHub.cli` (`gh`, with interactive `gh auth login` prompt).
 - **Developer Tools via `mise`**:
   - **JavaScript & Node**: `node@lts`, `pnpm`, `aube`.
   - **Python**: `uv` + latest stable Python (`uv python install`).
-  - **GitHub**: `gh` (with interactive `gh auth login` prompt).
   - **Modern CLI Utilities**: `eza`, `fastfetch`, and `bottom` (`btm` — cross-platform process/system monitor with `btm --basic` `htop` mode).
 - **AI CLI**:
   - `antigravity` (`agy`): Installed via the native Windows PowerShell installer (`irm https://antigravity.google/cli/install.ps1 | iex`).

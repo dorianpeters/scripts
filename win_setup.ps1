@@ -41,6 +41,7 @@ function Update-SessionPath {
         (Join-Path $env:LOCALAPPDATA "Microsoft\WinGet\Links"),
         (Join-Path $env:ProgramFiles "Git\cmd"),
         (Join-Path $env:LOCALAPPDATA "Programs\Git\cmd"),
+        (Join-Path $env:ProgramFiles "GitHub CLI"),
         (Join-Path $env:LOCALAPPDATA "agy\bin"),
         (Join-Path $env:USERPROFILE ".local\bin")
     )
@@ -89,16 +90,25 @@ if (-not (Test-CommandExists "winget")) {
 }
 
 # --------------------------------------------------
-# Install Minimal System Dependencies (winget)
+# Install System Dependencies & Agent-Safe CLI Tools (winget)
 # --------------------------------------------------
+# Tools like rg, fd, ast-grep, jq, yq, and gh are installed via winget into
+# standard Windows PATH locations so they work in non-interactive shells and
+# agents (cmd, pwsh -NoProfile, Git Bash, etc.) without mise profile activation.
 Write-Host "--------------------------------------------------"
-Write-Host "Ensuring system packages via winget (Git, mise, btop4win)"
+Write-Host "Ensuring system packages & CLI tools via winget"
 Write-Host "--------------------------------------------------"
 
 $WingetPackages = @(
-    @{ Command = "git";  Id = "Git.Git";               Name = "Git" },
-    @{ Command = "mise"; Id = "jdx.mise";              Name = "mise" },
-    @{ Command = "btop"; Id = "aristocratos.btop4win"; Name = "btop4win" }
+    @{ Command = "git";      Id = "Git.Git";                 Name = "Git" },
+    @{ Command = "mise";     Id = "jdx.mise";                Name = "mise" },
+    @{ Command = "btop";     Id = "aristocratos.btop4win";   Name = "btop4win" },
+    @{ Command = "rg";       Id = "BurntSushi.ripgrep.MSVC"; Name = "ripgrep (rg)" },
+    @{ Command = "fd";       Id = "sharkdp.fd";              Name = "fd" },
+    @{ Command = "ast-grep"; Id = "ast-grep.ast-grep";       Name = "ast-grep" },
+    @{ Command = "jq";       Id = "jqlang.jq";               Name = "jq" },
+    @{ Command = "yq";       Id = "MikeFarah.yq";            Name = "yq" },
+    @{ Command = "gh";       Id = "GitHub.cli";              Name = "GitHub CLI (gh)" }
 )
 
 foreach ($pkg in $WingetPackages) {
@@ -181,7 +191,6 @@ $Tools = @(
     "pnpm",
     "aube",
     "uv",
-    "gh",
     "eza",
     "fastfetch",
     "bottom"
@@ -385,6 +394,11 @@ Write-Host "uv:        $(Get-ToolVersion -Command 'uv')"
 Write-Host "Python:    $(Get-ToolVersion -Command 'uv' -Arguments @('run', 'python', '--version'))"
 Write-Host "Git:       $(Get-ToolVersion -Command 'git')"
 Write-Host "gh:        $(Get-ToolVersion -Command 'gh')"
+Write-Host "rg:        $(Get-ToolVersion -Command 'rg')"
+Write-Host "fd:        $(Get-ToolVersion -Command 'fd')"
+Write-Host "ast-grep:  $(Get-ToolVersion -Command 'ast-grep')"
+Write-Host "jq:        $(Get-ToolVersion -Command 'jq')"
+Write-Host "yq:        $(Get-ToolVersion -Command 'yq')"
 Write-Host "eza:       $(Get-ToolVersion -Command 'eza' -Fallback 'Installed')"
 Write-Host "btop:      $(Get-ToolVersion -Command 'btop' -Fallback 'Installed')"
 Write-Host "bottom:    $(Get-ToolVersion -Command 'btm' -Fallback 'Installed')"
