@@ -93,3 +93,21 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
   - `antigravity` (`agy`): Installed via the native Windows PowerShell installer (`irm https://antigravity.google/cli/install.ps1 | iex`).
 - **Git Configuration**:
   - Supports the same `.dev_setup.env` file (`~/.dev_setup.env` or `.dev_setup.env`), `GIT_NAME` / `GIT_EMAIL` environment variables, existing `git config --global`, or interactive prompt.
+
+---
+
+## win_update.ps1 (Windows)
+
+Updates all tools installed by `win_setup.ps1` using the same package list.
+
+### Usage
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\win_update.ps1
+```
+
+### What It Updates
+- **winget packages**: `git`, `mise`, `btop`, `rg`, `fd`, `ast-grep`, `jq`, `yq`, `gh`.
+- **mise**: `mise upgrade` for `node@lts`, `pnpm`, `aube`, `uv`, `eza`, `fastfetch`, and `bottom` (the `mise` binary itself is updated via winget above).
+- **uv**: `uv python upgrade` and `uv tool upgrade --all`.
+- **Antigravity CLI**: `agy update`.
