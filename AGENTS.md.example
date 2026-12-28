@@ -1,0 +1,3 @@
+# CLI Tools
+
+`ast-grep`, `rg`, `fd`, `jq`, `yq`, and `gh` are installed on `PATH`. Prefer `ast-grep` for structural/AST-aware code search and refactors.
